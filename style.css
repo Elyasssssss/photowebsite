@@ -1,19 +1,49 @@
 
 :root {
-    --line: #da1c1c;
-}
-body {
-	background-color: #ebe7bbdd;
+    --line: #675c5c;
 }
 
-html {
-    scroll-behavior: smooth;
+ /* utile per evitare che contenitori come il footer generino uno spazio o causino scrolling orizzontale */
+* {
+    box-sizing: border-box;
+}
+/*senza di questo footer e header danno problemi di margine */
+html, body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+	background-color: #59584add;
+    background-image: url("imgs/img.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+}
+
+header {
+    display: flex; /* capire meglio sto flex, e implementare eventualmente flex wrap */
+    align-items: center;
+    position: sticky;
+    top: 0;
+    /*
+    margin: 16px 16px 0;
+    border-radius: 12px;
+    */
+    padding: 1.5% 6%;
+    justify-content: space-between;
+
+    background: rgba(148, 142, 132, 0.1);
+    backdrop-filter: blur(10px);  /* sperimentare con questo backfilter, non so cosa faccia */
+    
+    border-bottom: 3px solid var(--line);
 }
 
 a:link, a:visited, a:active {
-    color: #000;
+    color: #dce4bd;
     text-decoration: none;
-    color: black;
     background-color: transparent;
     text-decoration: none;
 }
@@ -24,31 +54,13 @@ a:hover {
   text-decoration: underline;
 }
 
-header {
-    position: sticky;
-    top: 0;
-    
-    padding: 1.5% 6%;
-    display: flex; /* capire meglio sto flex, e implementare eventualmente flex wrap */
-    align-items: center;
-    justify-content: space-between;
-
-    background: rgba(148, 142, 132, 0.95);
-    backdrop-filter: blur(10px);  /* sperimentare con questo backfilter, non so cosa faccia */
-    
-    border-bottom: 1px solid var(--line);
-}
-
-img {
-    width: 800px;
-    height: auto;
-}
-
-
-
+/*
 .menu-label {
     letter-spacing: 2px;
 }
+*/
+
+ /* cambiare font dei link e in generale anche!!! */
 
 .nav-links {
     display: flex;
@@ -59,15 +71,27 @@ img {
     font-weight: bold;
 }
 
-.mosaic {
-    padding: 3%;
-}
 
 .welcome-text {
     text-align: center;
     font-size: 1.2em;
     margin-top: 20px;
-    color: #36b743;
+    color: #151515;
 }
+
+footer {
+    background: rgba(148, 142, 132, 0.1);
+    color: #dce4bd;
+    text-align: center;
+    padding: 10px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    border-top: 3px solid var(--line);
+}
+
+
+
+
 
     
