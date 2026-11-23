@@ -1,97 +1,111 @@
 
 :root {
-    --line: #675c5c;
+    --text: #ded6c7;
+    --accents: #ded6c7;
+    --background: rgb(20, 20, 20);
+    --background_1: rgb(14, 14, 14);
 }
 
- /* utile per evitare che contenitori come il footer generino uno spazio o causino scrolling orizzontale */
 * {
+    /* utile per evitare che contenitori come il footer generino uno spazio o causino scrolling orizzontale */
     box-sizing: border-box;
-}
-/*senza di questo footer e header danno problemi di margine */
-html, body {
     margin: 0;
-    min-height: 100%;
+    padding: 0;
 }
 
 body {
-	background-color: #59584add;
-    background-image: url("imgs/img.jpg");
+	background-color: var(--background);
+    color: var(--text);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
+    padding-bottom: 60px;
+}
+main {
+
+    flex-wrap: wrap;
 
 }
+nav {
+    background: var(--background_1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--accents);
+}
 
-header {
-    display: flex; /* capire meglio sto flex, e implementare eventualmente flex wrap */
+nav ul {
+    list-style: none;
+    display: flex;
     align-items: center;
-    position: sticky;
-    top: 0;
-    /*
-    margin: 16px 16px 0;
-    border-radius: 12px;
-    */
-    padding: 1.5% 6%;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 20px;
+}
 
-    background: rgba(148, 142, 132, 0.1);
-    backdrop-filter: blur(10px);  /* sperimentare con questo backfilter, non so cosa faccia */
-    
-    border-bottom: 3px solid var(--line);
+nav ul .logo {
+    margin-right: auto;
+}
+.logo-img {
+    width: 120px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 1%;
+}
+
+nav li {
+    display: flex;
+}
+nav a {
+    display: flex;
+    padding: 1em 2em;
+   /* transition: background-color 150ms ease-in-out; */
 }
 
 a:link, a:visited, a:active {
-    color: #dce4bd;
+    color: var(--line);
     text-decoration: none;
     background-color: transparent;
-    text-decoration: none;
+
 }
 
 a:hover {
-  color: yellow;
-  background-color: transparent;
-  text-decoration: underline;
+    /* background-color: rgba(148, 142, 132, 0.7); */
+    text-decoration: underline;
 }
 
-/*
-.menu-label {
-    letter-spacing: 2px;
-}
-*/
-
- /* cambiare font dei link e in generale anche!!! */
-
-.nav-links {
+.cover-image {
     display: flex;
-    gap: 24px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-top: 2%;
+    padding-bottom: 1%;
+
+
 }
 
-.logo {
-    font-weight: bold;
-}
+.cover-image img {
+    width: min(60vw, 900px);
+    max-width: 100%;
+    height: auto;
 
-
-.welcome-text {
-    text-align: center;
-    font-size: 1.2em;
-    margin-top: 20px;
-    color: #151515;
 }
 
 footer {
-    background: rgba(148, 142, 132, 0.1);
-    color: #dce4bd;
-    text-align: center;
     padding: 10px;
+
+    display: flex;
+    justify-content: space-between;
+
     position: fixed;
     bottom: 0;
+    left: 0;
     width: 100%;
-    border-top: 3px solid var(--line);
+    box-sizing: border-box;
 }
 
-
-
-
+p {
+    text-align: center;
+}
 
     
