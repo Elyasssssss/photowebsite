@@ -16,10 +16,6 @@
 body {
 	background-color: var(--background);
     color: var(--text);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
     padding-bottom: 60px;
 }
 main {
@@ -45,6 +41,7 @@ nav ul {
 nav ul .logo {
     margin-right: auto;
 }
+
 .logo-img {
     width: 120px;
     height: 40px;
@@ -52,9 +49,12 @@ nav ul .logo {
     border-radius: 1%;
 }
 
+/* perchè qui è stato implementato flex? su nav li e nav a */
+
 nav li {
     display: flex;
 }
+
 nav a {
     display: flex;
     padding: 1em 2em;
@@ -76,7 +76,7 @@ a:hover {
 .cover-image {
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     flex-wrap: wrap;
     padding-top: 2%;
     padding-bottom: 1%;
@@ -149,7 +149,7 @@ p {
     }
 
     body {
-        display: flex;
+        display: flex;  
         flex-direction: column;
         min-height: 100vh;
         min-height: 100dvh;
