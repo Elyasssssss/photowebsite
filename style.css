@@ -108,4 +108,51 @@ p {
     text-align: center;
 }
 
-    
+@media (max-width: 680px) {
+
+    main {
+        flex: 1;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0;
+    }
+
+    nav ul .logo {
+        flex-basis: 100%;
+        justify-content: center;
+        margin-right: 0;
+    }
+
+    nav a {
+        padding: 0.75rem 0.65rem;
+    }
+
+    .cover-image {
+        padding: 1rem;
+    }
+
+    .cover-image img {
+        width: 100%;
+        max-width: 900px;
+    }
+
+    footer {
+        position: static;
+        width: 100%;
+        margin-top: auto;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding-bottom: 0;
+    }
+}    
