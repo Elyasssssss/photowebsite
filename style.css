@@ -18,15 +18,11 @@ body {
     color: var(--text);
     padding-bottom: 60px;
 }
-main {
 
-    flex-wrap: wrap;
 
-}
 nav {
     background: var(--background_1);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px); /* potrebbe essere inutile */
     border-bottom: 1px solid var(--accents);
 }
 
@@ -38,9 +34,12 @@ nav ul {
     gap: 20px;
 }
 
+
 nav ul .logo {
+    /* in modo che stia tutto a sinistra */
     margin-right: auto;
 }
+
 
 .logo-img {
     width: 120px;
@@ -49,11 +48,14 @@ nav ul .logo {
     border-radius: 1%;
 }
 
-/* perchè qui è stato implementato flex? su nav li e nav a */
 
 nav li {
+    /* flex per un bug con i bordi e la evidenziatura 
+    hover sui link */
     display: flex;
 }
+
+/* perchè qui è stato implementato flex? su nav a */
 
 nav a {
     display: flex;
@@ -73,18 +75,32 @@ a:hover {
     text-decoration: underline;
 }
 
+main {
+    /*deve diventare flex per quando si trasforma in mobile, 
+    anche se non sembra faccia nulla 
+    oltretutto potrebbe essere da rivedere il flex se 
+    faccio il mosaico (?)*/
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    /* border: 4px solid pink; */
+
+}
+
 .cover-image {
+    /* anche qui, implementare un mosaico potebbre
+    essere da rivedere il flex */
     display: flex;
     justify-content: center;
     align-items: flex-start;
     flex-wrap: wrap;
     padding-top: 2%;
     padding-bottom: 1%;
-
-
+    /* border: 4px solid orange; */
 }
 
 .cover-image img {
+    /* idem qui */
     width: min(60vw, 900px);
     max-width: 100%;
     height: auto;
@@ -92,6 +108,7 @@ a:hover {
 }
 
 footer {
+    /* il mistero piu* grande, per qualche motivo continua a coprire tutto */
     padding: 10px;
 
     display: flex;
@@ -101,13 +118,123 @@ footer {
     bottom: 0;
     left: 0;
     width: 100%;
-    box-sizing: border-box;
+    box-sizing: border-box; /* non ho capito */
+    /* border: 4px solid cyan; */
 }
 
-p {
+.cop, .mail {
     text-align: center;
 }
 
+#open-sidebar-button{
+  display: none;
+  background: none;
+  border: none;
+  padding: 1em;
+  margin-left: auto;
+  cursor: pointer; /*importante per il mosaico */
+}
+#close-sidebar-button{
+  display: none;
+  background: none;
+  border: none;
+  padding: 1em;
+  cursor: pointer;
+}
+
+#overlay{
+  background: rgba(15, 15, 15, 0.5);
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: none;
+}
+
+.mobile-topbar {
+    display: none;
+    background-color: var(--background_1);
+}
+
+.name {
+    padding-left: 30px;
+}
+
+@media screen and (max-width: 680px) {
+    
+    /* altrimenti il nome dentro la navbar desktop appare anche in mobile */
+    .name-desktop { 
+        display: none;
+    }
+
+    .mobile-topbar {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    /* in modo che il p non rimanga bloccato al soffitto */
+    .mobile-topbar .logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #open-sidebar-button, #close-sidebar-button{
+        display: block;
+    }
+
+    nav {
+        position: fixed;
+        right: -100%;
+        top:0;
+        height: 100vh;
+        width: min(15em, 100%);
+        z-index: 10;
+        border-left: var(--accents);
+        transition: right 200ms ease-in-out;
+    }
+    /* serve a fare in modo che la nav bar mobile si attivi quando viene premuto il pulsante
+    questa parte viene aggiunta o tolta con lo script*/
+
+    /*il che mi fa pensare che di norma non venga chiamata altrimenti, o sia dormiente ?*/
+    nav.show {
+        right: 0;
+    }
+    /* cosa fa precisamente questa cosa? */
+    
+    nav.show ~ #overlay{
+        display: block;
+    }
+
+
+    nav ul {
+        width: 100%;
+        flex-direction: column;
+    }
+    
+    nav a {
+        width: 100%;
+        padding-left: 2.5em;
+     }
+
+     main {
+        border-top: 1px solid var(--accents);
+     }
+        
+
+     footer{
+        flex-direction: column;
+
+     }
+
+     .cover-image img{
+        width: 100%;
+     }
+
+}
+
+
+/* questa è la soluzione senza hamburgher fatta da copilot */
+/*
 @media (max-width: 680px) {
 
     main {
@@ -156,3 +283,4 @@ p {
         padding-bottom: 0;
     }
 }    
+*/
