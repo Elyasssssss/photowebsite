@@ -4,63 +4,71 @@
         <meta charset="UTF-8">
         <meta name="description" content="A simple HTML page template">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>I Hate Cigarettes</title>
-        <link rel="icon" type="image/png" href="imgs/icons/icon_sq.jpg">
-        <link rel="stylesheet" href="style.css">
-        <script src="script.js" defer></script>
+        <title>Elyasssss</title>
+        <link rel="icon" type="image/png" href="imgs/icons/icon_sq.jpg"> <!-- changhe the icon perhaps?-->
+        <link rel="stylesheet" href="styles/index.css">
+        <script src="jscript/script.js" defer></script>
     </head>
 
 
     
     <body>
+        <!-- navbar MOBILE-->
         <div class="mobile-topbar">
             <div class="logo">
-                    <p class="name">I Hate Cigarettes</p>
+                <a class="random-link message-mobile"></a> <!-- here are inserted the random links-->
             </div>
             <button id="open-sidebar-button" onclick="openSidebar()">
                 <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="#c9c9c9"><path d="M165.13-254.62q-10.68 0-17.9-7.26-7.23-7.26-7.23-18t7.23-17.86q7.22-7.13 17.9-7.13h629.74q10.68 0 17.9 7.26 7.23 7.26 7.23 18t-7.23 17.87q-7.22 7.12-17.9 7.12H165.13Zm0-200.25q-10.68 0-17.9-7.27-7.23-7.26-7.23-17.99 0-10.74 7.23-17.87 7.22-7.13 17.9-7.13h629.74q10.68 0 17.9 7.27 7.23 7.26 7.23 17.99 0 10.74-7.23 17.87-7.22 7.13-17.9 7.13H165.13Zm0-200.26q-10.68 0-17.9-7.26-7.23-7.26-7.23-18t7.23-17.87q7.22-7.12 17.9-7.12h629.74q10.68 0 17.9 7.26 7.23 7.26 7.23 18t-7.23 17.86q-7.22 7.13-17.9 7.13H165.13Z"/></svg>
             </button>
         </div>
+
         <header>
+        <!-- navbar DESKOP-->
             <nav id="navbar">
                 <ul>
+                    <li>
                         <button id="close-sidebar-button" onclick="closeSidebar()">
                             <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="#c9c9c9"><path d="m480-444.62-209.69 209.7q-7.23 7.23-17.5 7.42-10.27.19-17.89-7.42-7.61-7.62-7.61-17.7 0-10.07 7.61-17.69L444.62-480l-209.7-209.69q-7.23-7.23-7.42-17.5-.19-10.27 7.42-17.89 7.62-7.61 17.7-7.61 10.07 0 17.69 7.61L480-515.38l209.69-209.7q7.23-7.23 17.5-7.42 10.27-.19 17.89 7.42 7.61 7.62 7.61 17.7 0 10.07-7.61 17.69L515.38-480l209.7 209.69q7.23 7.23 7.42 17.5.19 10.27-7.42 17.89-7.62 7.61-17.7 7.61-10.07 0-17.69-7.61L480-444.62Z"/></svg>
                         </button>
                     </li>
                     <li class="logo">
-                        <a href="#">
-                            <div>   
-                                <p class="name-desktop">I Hate Cigarettes</p>
-                            </div>
-                        </a>
+                            <a class="random-link message-desktop"></a> <!-- here are inserted the random links-->
                     </li>
-                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html" aria-current="page" >Home</a></li>
                     <li><a href="albums.html">Albums</a></li>
-                    <li><a href="orph.html">Foto</a></li>
-                    <li><a href="bio.html">???</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="bio.html">About Me</a></li>
                 </ul>
             </nav>
             <div id="overlay" onclick="closeSidebar()"></div>
         </header>
+
+        <!-- main content -->
         <main>
             <div class="mosaic">   
                 <img class="port" src="imgs/mosaic/img.jpg" alt="">
                 <img class="land" src="imgs/mosaic/img-2.jpg" alt="">
                 <img class="land" src="imgs/mosaic/img-3.jpg" alt="">
                 <img class="port" src="imgs/mosaic/img-4.jpg" alt="">
+                <img class="port" src="imgs/mosaic/img-5.jpg" alt="">
+                <img class="land" src="imgs/mosaic/img-6.jpg" alt="">
+                <img class="port" src="imgs/mosaic/img-7.jpg" alt="">
+                <img class="land" src="imgs/mosaic/img-8.jpg" alt="">
+                <img class="land" src="imgs/mosaic/img-9.jpg" alt="">
+                <img class="land" src="imgs/mosaic/img-10.jpg" alt="">
+                <img class="port" src="imgs/mosaic/img-11.jpg" alt="">
+                <img class="land" src="imgs/mosaic/img-12.jpg" alt="">
+                <img class="port" src="imgs/mosaic/img-13.jpg" alt="">
+                <img class="land" src="imgs/mosaic/img-14.jpg" alt="">
+                <img class="sq" src="imgs/mosaic/img-15.jpg" alt="">
             </div>
         </main>
 
-            <!-- footer da implementare meglio, centrare e aggiustare lo st -->
+            <!-- the footer is still rough, should be fixable only with css grids -->
         <footer>
-            <p class="cop">Copiright &copy; 2027 All rights reserved.</p>
+            <p class="cop">Copyright &copy; 2027 All rights reserved.</p>
             <p class="mail">elyas.camille@tuta.io</p>
         </footer>
     </body>
 </html>
-<!--
-                <div class="ph1" style="grid-area: pto-1"><img src="imgs/mosaic/img-2.jpg" alt="Cover Image"></div>
-                <div class="ph2" style="grid-area: pto-2"><img  src="imgs/mosaic/img-4.jpg" alt="Cover Image"></div>
-                <div class="ph3" style="grid-area: pto-3"><img  src="imgs/mosaic/img.jpg" alt="Cover Image"></div>
--->

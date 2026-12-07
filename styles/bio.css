@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap');
+
+:root {
+    --text: #ded6c7;
+    --accents: #ded6c7;
+    --background: rgb(20, 20, 20);
+    --background_1: rgb(14, 14, 14);
+    --gutter-color: #e4d8c3;   /* also used for the gutters between photos */
+    --gutter: 5px;
+
+}
+
+/* useful to avoid containers like the footer from generating horizontal scrolling or other problems */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.06rem; /* to adjust later, eventually */
+}
+
+/* sticky footer with CSS grid: lines = mobile topbar | header | main | footer. 
+The main takes up all the remaining space (1fr), so the footer is at the bottom to the page 
+(or below the content if it's longer) without covering anything. 
+On desktop, the topbar is display:none, so its row has height 0. */
+body {
+	background-color: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+}
+
+    /* this four are used for the css grid for the page parts, so that everything is in order */
+.mobile-topbar{ 
+    grid-row: 1; 
+}
+
+header{ 
+    grid-row: 2; 
+}
+
+main{
+    grid-row: 3; 
+}
+
+nav {
+    background: var(--background_1);
+    backdrop-filter: blur(12px); /* potrebbe essere inutile */
+    border-bottom: 1px solid var(--accents);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+}
+
+
+nav ul .logo {
+    margin-right: auto; /* so that it stays on the left */
+}
+
+
+nav li {
+    display: flex; /* flex here for a bug, do you remember the tutorial?*/
+}
+
+/* why did i implement flex here? */
+
+nav a {
+    display: flex;
+    padding: 1em 2em;
+}
+
+a {
+    /* all of this is to make the links more appealing */
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
+    background-origin: content-box;
+    transition: background-size 250ms ease-out;
+}
+
+a:hover, a:focus-visible, a[aria-current="page"] {
+    /* otherwise the "background" (underline) does not appear */
+    background-size: 100% 1px;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accents);
+    outline-offset: 2px;
+}
+
+a:link, a:visited, a:active {
+    color: var(--accents);
+    text-decoration: none;
+    background-color: transparent;
+
+}
+/* highlights the current page in the navbar with an underline, and also when the link is hovered or focused */
+nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 4px; /* optional, looks nicer */
+}
+
+.mobile-topbar {
+    display: none;
+    background-color: var(--background_1);
+}
+
+.message-mobile {          
+    padding-left: 20px;
+}
+
+/* da resettare il padding visto che su "nav a" ho messo il padding, in modo che sia più a sinistra */
+.message-desktop {
+    padding: 0px;
+}
+
+/* no clue on what this is for */
+@media (prefers-reduced-motion: reduce) { 
+    a { transition: none; }
+}
+
+main {
+
+    container-type: inline-size; /* abilita le container query basate sulla larghezza disponibile dell'elemnto */
+    
+    width: 100%; /* necessario: con margin auto + container-type il main altrimenti si restringe a 0 */
+    max-width: 1100px; /* larghezza massima fino a 1100px */
+    margin: 0 auto; /* si centra in automatico */
+
+}
+
+footer {
+    /* no longer position: fixed: now it's the last row of the body grid */
+    padding: 1em 2em; /* stesso padding dei link della navbar, cosi' si allineano */
+    border-top: 1px solid var(--accents);
+    display: flex;
+    justify-content: space-between;
+    font-weight: 400;
+    grid-row: 4; /* this is the fourth row of the grid of the body, so that it is always at the bottom of the page */
+}
+
+.cop, .mail {
+    text-align: center;
+}
+
+#open-sidebar-button{
+  display: none;
+  background: none;
+  border: none;
+  padding: 1em;
+  margin-left: auto;
+  cursor: pointer; /*importante per il mosaico */
+}
+#close-sidebar-button{
+  display: none;
+  background: none;
+  border: none;
+  padding: 1em;
+  cursor: pointer;
+}
+
+#overlay{
+  background: rgba(15, 15, 15, 0.5);
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: none;
+}
+
+
+@media screen and (max-width: 750px) {
+
+    /* altrimenti il nome dentro la navbar desktop appare anche in mobile */
+    .message-desktop {
+        display: none;
+    }
+
+    .mobile-topbar {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    /* in modo che il p non rimanga bloccato al soffitto */
+    .mobile-topbar .logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #open-sidebar-button, #close-sidebar-button{
+        display: block;
+    }
+
+    nav {
+        position: fixed;
+        right: -100%;
+        top:0;
+        height: 100vh;
+        width: min(15em, 100%);
+        z-index: 10;
+        border-left: var(--accents);
+        transition: right 200ms ease-in-out;
+    }
+
+    /* serve a fare in modo che la nav bar mobile si attivi quando viene premuto il pulsante
+    questa parte viene aggiunta o tolta con lo script*/
+
+    /*porta il menu alla posizione destra zero quando ha la classe show che viene applicata
+    dallo script (non la ha di default)*/
+
+    nav.show {
+        right: 0;
+    }
+
+    /* mostra l'overlay solo se #overlay 
+    è un elemento fratello successivo del nav.show nello stesso contenitore. 
+    Il simbolo ~ è il selettore CSS dei fratelli successivi. */
+
+    nav.show ~ #overlay{
+        display: block;
+    }
+
+    nav ul {
+        width: 100%;
+        flex-direction: column;
+    }
+    
+    nav a {
+        width: 100%;
+        padding-left: 2.5em;
+     }
+
+     main {
+        border-top: 1px solid var(--accents);
+     }
+        
+     footer{
+        flex-direction: column;
+     }
+
+}
